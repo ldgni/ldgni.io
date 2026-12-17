@@ -7,7 +7,6 @@ type Project = {
   name: string;
   url: string;
   description: string;
-  type: string;
   accent: string;
 };
 
@@ -31,7 +30,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
         data-visible={isAmbientVisible}
         style={{ "--ambient": ambient } as CSSProperties}
       />
-      <ul className="space-y-4 text-sm">
+      <ul className="space-y-2 text-sm">
         {projects.map((project) => (
           <li key={project.url}>
             <a
@@ -47,7 +46,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
               className="project-card group bg-card/60 hover:bg-card focus-visible:bg-card relative isolate flex items-center gap-3.5 rounded-xl border p-3.5 transition duration-500 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5">
               <div
                 aria-hidden="true"
-                className="project-icon bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-[10px] text-lg font-bold">
+                className="project-icon bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-3xl text-lg font-bold">
                 {project.name.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
@@ -56,15 +55,10 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                   {project.description}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="text-muted-foreground hidden size-4 -translate-x-1 translate-y-1 opacity-0 transition duration-500 ease-out group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100 sm:block"
-                />
-                <span className="bg-muted text-muted-foreground rounded-full border px-2 py-0.5 text-xs">
-                  {project.type}
-                </span>
-              </div>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="text-muted-foreground hidden size-4 shrink-0 -translate-x-1 translate-y-1 opacity-0 transition duration-500 ease-out group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100 sm:block"
+              />
             </a>
           </li>
         ))}
