@@ -18,10 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ldgni.io"),
-  title: {
-    default: "Luca Di Gianni",
-    template: "%s | Luca Di Gianni",
-  },
+  title: "Luca Di Gianni",
   description: "IT Technician, developer and tech enthusiast",
   openGraph: {
     type: "website",
