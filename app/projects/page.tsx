@@ -3,13 +3,13 @@ const projectItems = [
     name: "Pulse",
     url: "https://pulse-live.vercel.app/",
     description: "Performance tracker for Paris Saint-Germain FC",
-    type: "Web",
+    type: "web",
   },
   {
     name: "Scene",
     url: "https://scene-live.vercel.app/",
     description: "Watchlist manager for movies and TV shows",
-    type: "Web",
+    type: "web",
   },
 ];
 
@@ -25,7 +25,7 @@ export default function ProjectsPage() {
               className="hover:bg-muted active:bg-muted focus-visible:bg-muted flex gap-4 rounded-xl p-3 transition-colors">
               <div
                 aria-hidden="true"
-                className="bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-[10px] text-lg font-bold">
+                className="bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-3xl text-lg font-bold">
                 {item.name.charAt(0)}
               </div>
               <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
