@@ -57,7 +57,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
               </div>
               <ArrowUpRight
                 aria-hidden="true"
-                className="text-muted-foreground hidden size-4 shrink-0 -translate-x-1 translate-y-1 opacity-0 transition duration-500 ease-out group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100 sm:block"
+                className="text-muted-foreground absolute top-3.5 right-3.5 size-4 -translate-x-1 translate-y-1 opacity-0 transition duration-500 ease-out group-hover:translate-0 group-hover:opacity-100 group-focus-visible:translate-0 group-focus-visible:opacity-100"
               />
             </a>
           </li>
