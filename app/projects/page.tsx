@@ -16,7 +16,7 @@ const projectItems = [
 export default function ProjectsPage() {
   return (
     <main>
-      <ul className="-mx-3 space-y-4 text-sm">
+      <ul className="-mx-3 space-y-2 text-sm">
         {projectItems.map((item) => (
           <li key={item.url}>
             <a
