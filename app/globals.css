@@ -17,7 +17,7 @@
   --foreground: rgb(28 28 26);
   --card: rgb(255 255 255);
   --muted: rgb(243 243 241);
-  --muted-foreground: rgb(128 128 122);
+  --muted-foreground: rgb(112 112 106);
   --border: rgb(233 233 230);
   --ambient-strength: 14%;
 }
