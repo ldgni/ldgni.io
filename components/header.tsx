@@ -25,7 +25,7 @@ export default function Header() {
             <a
               key={item.url}
               href={item.url}
-              target="_blank"
+              target={item.url.startsWith("mailto:") ? undefined : "_blank"}
               aria-label={item.label}
               className="text-muted-foreground hover:text-foreground hover:bg-muted active:text-foreground active:bg-muted focus-visible:text-foreground focus-visible:bg-muted rounded-lg p-2 transition-colors">
               <item.icon />

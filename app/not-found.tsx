@@ -1,3 +1,7 @@
 export default function NotFoundPage() {
-  return <p>This page doesn&apos;t exist.</p>;
+  return (
+    <main>
+      <p>This page doesn&apos;t exist.</p>
+    </main>
+  );
 }

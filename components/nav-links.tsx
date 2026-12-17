@@ -24,6 +24,7 @@ export default function NavLinks() {
           <li key={item.url}>
             <Link
               href={item.url}
+              aria-current={pathname === item.url ? "page" : undefined}
               className={
                 pathname === item.url
                   ? "underline decoration-2 underline-offset-8"
