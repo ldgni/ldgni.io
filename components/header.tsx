@@ -20,14 +20,14 @@ export default function Header() {
     <header className="mb-8">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-lg font-semibold">Luca Di Gianni</h1>
-        <div className="flex gap-2">
+        <div className="flex gap-4">
           {contactItems.map((item) => (
             <a
               key={item.url}
               href={item.url}
               target={item.url.startsWith("mailto:") ? undefined : "_blank"}
               aria-label={item.label}
-              className="text-muted-foreground hover:text-foreground hover:bg-muted active:text-foreground active:bg-muted focus-visible:text-foreground focus-visible:bg-muted rounded-xl p-2 transition-colors">
+              className="text-muted-foreground hover:text-foreground active:text-foreground focus-visible:text-foreground transition-colors">
               <item.icon />
             </a>
           ))}
