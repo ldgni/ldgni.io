@@ -3,6 +3,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -11,21 +12,33 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --border: oklch(0.922 0 0);
+  color-scheme: light dark;
+  --background: rgb(250 250 249);
+  --foreground: rgb(28 28 26);
+  --card: rgb(255 255 255);
+  --muted: rgb(243 243 241);
+  --muted-foreground: rgb(112 112 106);
+  --border: rgb(233 233 230);
+  --ambient-strength: 14%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --border: oklch(1 0 0 / 10%);
+    --background: rgb(17 17 16);
+    --foreground: rgb(236 236 234);
+    --card: rgb(23 23 22);
+    --muted: rgb(28 28 27);
+    --muted-foreground: rgb(140 140 134);
+    --border: rgb(38 38 36);
+    --ambient-strength: 16%;
   }
+}
+
+/* Registered as a color so the page glow can transition between accents. */
+@property --ambient {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 @layer base {
@@ -34,5 +47,113 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Page-wide glow in the accent color of the hovered project. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(
+        70% 45% at 50% 0%,
+        color-mix(in srgb, var(--ambient) var(--ambient-strength), transparent),
+        transparent
+      ),
+      radial-gradient(
+        40% 30% at 85% 100%,
+        color-mix(
+          in srgb,
+          var(--ambient) calc(var(--ambient-strength) * 0.5),
+          transparent
+        ),
+        transparent
+      );
+    transition:
+      opacity 0.8s ease-out,
+      --ambient 0.6s ease-out;
+  }
+
+  .ambient[data-visible="true"] {
+    opacity: 1;
+  }
+
+  /* ::before tints the card and ::after lights its border, both at the pointer. */
+  .project-card {
+    --x: 50%;
+    --y: 0%;
+  }
+
+  .project-card::before,
+  .project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+
+  .project-card::before {
+    z-index: -1;
+    background: radial-gradient(
+      260px circle at var(--x) var(--y),
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 70%
+    );
+  }
+
+  .project-card::after {
+    padding: 1px;
+    background: radial-gradient(
+      180px circle at var(--x) var(--y),
+      color-mix(in srgb, var(--accent) 70%, transparent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .project-card:is(:hover, :focus-visible) {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 3%),
+      0 12px 32px -16px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  .project-card:is(:hover, :focus-visible)::before,
+  .project-card:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+
+  .project-icon {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 8%),
+      0 2px 6px -2px rgb(0 0 0 / 12%);
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.2),
+      box-shadow 0.5s ease-out;
+  }
+
+  .project-card:is(:hover, :focus-visible) .project-icon {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 8%),
+      0 10px 20px -8px var(--accent);
+    transform: translateY(-2px) rotate(-4deg) scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient {
+      transition: none;
+    }
+
+    .project-card:is(:hover, :focus-visible) .project-icon {
+      transform: none;
+    }
   }
 }
