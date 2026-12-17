@@ -17,9 +17,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Luca Di Gianni",
+  metadataBase: new URL("https://ldgni.io"),
+  title: {
+    default: "Luca Di Gianni",
+    template: "%s | Luca Di Gianni",
+  },
   description: "IT Technician, developer and tech enthusiast",
+  openGraph: {
+    type: "website",
+    siteName: "Luca Di Gianni",
+  },
 };
+
+// Re-render static pages daily so the footer year stays current.
+export const revalidate = 86400;
 
 export default function RootLayout({
   children,
