@@ -1,46 +1,26 @@
+import ProjectList from "@/components/project-list";
+
 const projectItems = [
   {
     name: "Pulse",
     url: "https://pulse-live.vercel.app/",
     description: "Performance tracker for Paris Saint-Germain FC",
-    type: "web",
+    type: "Web",
+    accent: "#da291c",
   },
   {
     name: "Scene",
     url: "https://scene-live.vercel.app/",
     description: "Watchlist manager for movies and TV shows",
-    type: "web",
+    type: "Web",
+    accent: "#f59e0b",
   },
 ];
 
 export default function ProjectsPage() {
   return (
     <main>
-      <ul className="-mx-3 space-y-2 text-sm">
-        {projectItems.map((item) => (
-          <li key={item.url}>
-            <a
-              href={item.url}
-              target="_blank"
-              className="hover:bg-muted active:bg-muted focus-visible:bg-muted flex gap-4 rounded-xl p-3 transition-colors">
-              <div
-                aria-hidden="true"
-                className="bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-3xl text-lg font-bold">
-                {item.name.charAt(0)}
-              </div>
-              <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <h2 className="font-medium">{item.name}</h2>
-                  <p className="text-muted-foreground">{item.description}</p>
-                </div>
-                <span className="bg-muted text-muted-foreground shrink-0 rounded-full border px-2 py-0.5 text-xs">
-                  {item.type}
-                </span>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ProjectList projects={projectItems} />
     </main>
   );
 }
