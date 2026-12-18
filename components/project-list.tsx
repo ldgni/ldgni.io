@@ -20,7 +20,7 @@ function trackPointer(event: PointerEvent<HTMLAnchorElement>) {
 
 export default function ProjectList({ projects }: { projects: Project[] }) {
   return (
-    <ul className="space-y-2 text-sm">
+    <ul className="space-y-4 text-sm">
       {projects.map((project) => (
         <li key={project.url}>
           <a
