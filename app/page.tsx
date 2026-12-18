@@ -1,6 +1,6 @@
 export default function HomePage() {
   return (
-    <main className="space-y-6">
+    <main className="reveal space-y-6">
       <p>
         I&apos;m a developer and IT technician focused on creating effective and
         optimal solutions.
